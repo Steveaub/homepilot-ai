@@ -21,14 +21,4 @@ create table public.profiles (
 
 create table public.buyer_profiles (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid not null unique references auth.users(id) on delete cascade,
-  target_location text,
-  target_price_min numeric(12,2),
-  target_price_max numeric(12,2),
-  credit_score_range text,
-  annual_income numeric(12,2),
-  available_down_payment numeric(12,2),
-  timeline text,
-  preferences jsonb not null default '{}'::jsonb,
-  created_at timestamptz not null default now(),
-  updated_at timestampt
+  user_id uuid not null unique references auth.users(id) on
